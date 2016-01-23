@@ -1,0 +1,283 @@
+# Diskussionen
+
+## 2.
+
+Ein Fehler aus dem Praktikum zu "Programmieren 1"
+
+```c
+// C:
+int Ausstattung[AnzAusstattung];
+Ausstattung[0]=1;
+for (i=1; i <= (AnzAusstattung+1); i++)  // Grenzen falsch
+	Ausstattung[i]=2;
+```
+---
+
+Kann in Ada vermieden werden:
+
+```ada
+Ausstattung: array(1..AnzAusstattung) := (1 => 1, other => 2);
+```
+
+## 3.
+
+Noch ein Fehler aus dem Praktikum zu "Programmieren 1"
+
+```c
+for (i=1;1<anz;i++); // ; unnecessary and will not execute the block
+					 // in the loop
+{
+ // ...
+}
+```
+---
+
+in Ada kann das nicht passieren:
+
+```
+for i in 1..10 loop;
+    Put(".");
+end loop;
+
+// --> compilation error
+```
+
+## 4, 5, 6. nicht
+
+## 7.
+
+In Java (JGL und JDK), C++ (STL) und in Ada (AGL) gibt es
+Arrays, die je nach Bedarf wachsen und schrumpfen (sogenann-
+te Behälter-Klassen, oft als "Vector" bezeichnet).
+Was sind die Vorteile bzw. Nachteile (gibt’s die überhaupt?)
+von derartigen dynamischen Arrays?
+
+---
+
+Nachteil bei der Java Variante:
+
+Sehr praktisch und bequem und meistens auch sehr schnell, aber in seltenen Faellen, dauert es sehr viel laenger (beim umkopieren). Generell kein genau definiertes Zeitverhalten. Für Webserver etc. kein Problem. Für technische Systeme nicht ok.
+
+## 7.a
+
+Studentenfrage: Wie werden die `unbounded_length` Strings implementiert?
+
+Antwort:
+
+ - Heap
+
+ - Bei Erweiterung neues (längeres) Objekt auf Heap
+
+## 8.
+
+Wer hat recht?
+
+ a) Aus dem Style Guide "Programming in C++, Rules and Recommendations,
+Ellemtel Telecommunications", im Internet:
+	Rule 48 A switch statement must always contain a default branch which
+handles unexpected cases.
+ b) Aus: "Ada Quality and Style: Guidelines for Professional Programmers",
+	Software Productivity Consortium, im Internet
+
+	 - Never use an others choice in a case statement. 
+
+Hilfestellung:
+	Wann wird der Fehler "ein Fall vergessen" in Case/Switch-Anweisungen entdeckt?
+
+a) hat Recht
+
+b) hat auch Recht
+
+Ada erzwingt das.
+
+|Sprache | default Zweig bzw. others Alternative | Zeitpunkt der Fehlererkennung|
+|--------|---------------------------------------|------------------------------|
+|C/C++   | ohne		                             | ueberhaupt nicht             |
+|C/C++   | mit                                   | zur Laufzeit                 |
+|Ada     | mit                                   | zur Laufzeit                 |
+|Ada     | ohne                                  | zur Compilezeit (sehr gut)   |
+
+Aus: "Wildfire C++ Programming Style", im Internet:
+ - switch statements that use members of an enum should not have a default case.
+ - switch statements keyed on non-enum values should have a default label ...
+
+## 9. weg
+
+## 10.
+
+Was ist der Unterschied zwischen einem ADT und einer Klasse? (Wiederholung zu Prg2)
+
+---
+
+Aufrufsyntax unterscheidet sich:
+
+```ada
+Object.Method(Parameter); 	-- Klasse
+Method(Object, Parameter);	-- ADT
+```
+
+## 11, 12, 13 weg
+
+## 14.
+
+Welches sind "die besten" Strings?
+Wie speichert man Strings? Keller oder Halde?
+
+---
+
+Der beste String hängt vom Anwendungsfall ab. Für technische Anwendungen kein Heap, daher keine unbounded strings.
+
+	- fixed strings -> Stack
+	- bounded strings -> Stack
+	- unbounded strings -> Heap
+
+## 15.
+
+Was kann passieren? (Strings in C)
+
+```c
+char *s str = "string"; // Literal
+str[0] = 's';			// Zugriff undefined
+
+char str[] = "...";		// das waere ok
+						// String ist im Objekt str abgespeichert
+str[0] = 's';			// erlaubt
+```
+
+## 16.
+
+Was kann passieren?
+
+```c++
+std::string getId() { return "blabla"; }
+
+// ...
+
+const char * tmp = getId().c_str(); // hier das das Ergebnis von getId()
+									// vernichtet werden.
+									// Geht schief!
+```
+
+## 17 weg
+
+## 18
+
+Warum wird die Angabe von aliased gefordert?
+
+---
+
+ - Nötig um mit Zeigern auf Kellerobjekte zeigen zu können. 
+ - Erhöht Lesbarkeit („Achtung, zeiger“).
+ - Erleichtert Compileroptimierung, er könnte die variable sonst weg-optimieren.
+
+## 19.
+
+Neustart? War Verwendung der dyn. Speicherverwaltung überhaupt erlaubt? Gibt es einen Not-Modus?
+
+
+## 21.
+
+```c
+// u64 geeignet als unsigned int mit 64 Bits definiert
+// u32 entsprechend
+// Swap_32 tauscht die Bytes eines 32-Bit-Wortes
+inline u64 Swap_64(u64 x) {
+	u64 tmp;
+	
+	// left half of tmp		// right half of x
+	(*(u32*)&tmp) 			= Swap_32(*(((u32*)&x)+1));
+
+	// right half of tmp	// left half of x
+	(*(((u32*)&tmp)+1)) 	= Swap_32(*(u32*)&x);
+	
+	return tmp;
+}
+```
+
+Das funktioniert so und läuft auch!
+
+Beim Umzug auf eine andere Architektur/Betriebssystem/Compiler hat das Programm nicht mehr funktioniert.
+
+Der generierte Assembler Code war die leere Menge.
+
+Siehe C++ ISO Standard von 98.
+
+> Neu im aktuellen C
+
+> Schlüsselwort restricted entspricht not aliased in der Verantwortung des Programmierers
+
+## 22.
+
+0.8 ist per default Double und führt daher zu Ungenauigkeiten.
+"0.8" funktioniert
+
+## 23. nein
+
+## 24.
+
+Kurze Wiederholung: volatile, atomic?
+
+Volatile: gefährliche Variable (z.B. weil sie sich von außerhalb des Programms ändern kann), immer prüfen
+Atomic: lock-free thread-safe Variable
+
+
+Volatile Beispiel:
+
+```c
+while (true) {
+	// lies Eingaberegister
+	if (Daten_angekommen) break;
+}
+```
+Hier soll der Compiler nicht optimieren (Schleife entfernen). Er muss jedesmal prüfen, denn es könnte immer ein Zugriff von außen kommen.
+
+Atomic bedeutet, dass Lese- oder Schreiboperationen auf dieses Objekt unteilbar ablaufen.
+
+ACHTUNG (vorsichtig Falle): i++ wird übersetzt zu
+
+ - i lesen
+ - i = i + 1
+ - i schreiben
+
+## 25. und 26. nicht
+
+## 27.
+
+Anekdote: Kommentar hatte Funktionalität
+
+## 28., 29. und 30. weg 
+
+## 31. und 32. TO DO
+
+## 33.
+
+Warum werden Schlüsselwörter in mehrfacher Bedeutung verwendet? (z.B. private in Ada, static in C/C++)?
+
+A: 
+Weniger Einschränkungen (mehr Raum) bei der Vergabe von zulässigen Identifiern (weniger reserved words).
+Alternative:
+ - Schlüsselwörter markieren 'IF' 'THEN' 'ELSE' 'BEGIN'
+ - Es geht einfach IF IF===THEN THEN ELSE=BEGIN (geht z.B. in Fortran, aber anderer Vergleichsoperator)
+
+Alternative: copy in copy out: aber Performanz Probleme
+
+## 34. nicht
+
+## 36.
+
+Muesste `.equals()` verwende.
+
+## 37.
+
+Umwandlung nach Object und zurueck
+
+=> Type Erasure, hat aber gewisse Nachteile
+=> funktioniert nicht fuer int, float ... *aber* es wird autoboxing/unboxing nach/von Integer, Float, ... gemacht
+
+## 38. und 39. nicht
+
+## 40. nicht
+
+## 41 Kommt: Safari Buch Nr. 7 nachschauen
+
+## 42. nicht
