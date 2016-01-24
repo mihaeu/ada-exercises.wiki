@@ -1,4 +1,4 @@
-## 2.
+# 2. Lesbarkeit
 
 Was ist besser *ease of reading* oder *ease of writing*?
 
@@ -21,7 +21,7 @@ Kann in Ada vermieden werden:
 Ausstattung: array(1..AnzAusstattung) := (1 => 1, other => 2);
 ```
 
-## 3.
+# 3. Lesbarkeit
 
 Noch ein Fehler aus dem Praktikum zu "Programmieren 1"
 
@@ -44,9 +44,9 @@ end loop;
 -- => compilation error
 ```
 
-## 4, 5, 6. nicht
+(4, 5, 6. nicht)
 
-## 7.
+# 7. Stack vs. Heap
 
 In Java (JGL und JDK), C++ (STL) und in Ada (AGL) gibt es
 Arrays, die je nach Bedarf wachsen und schrumpfen (sogenann-
@@ -70,7 +70,7 @@ Antwort:
 
  - Bei Erweiterung neues (längeres) Objekt auf Heap
 
-## 8.
+# 8. Programmierstil
 
 Wer hat recht?
 
@@ -103,9 +103,9 @@ Aus: "Wildfire C++ Programming Style", im Internet:
  - switch statements that use members of an enum should not have a default case.
  - switch statements keyed on non-enum values should have a default label ...
 
-## 9. weg
+(9. weg)
 
-## 10.
+# 10. OO 
 
 Was ist der Unterschied zwischen einem ADT und einer Klasse? (Wiederholung zu Prg2)
 
@@ -118,9 +118,9 @@ Object.Method(Parameter); 	-- Klasse
 Method(Object, Parameter);	-- ADT
 ```
 
-## 11, 12, 13 weg
+(11, 12, 13 weg)
 
-## 14.
+# 14. Stack vs. Heap
 
 Welches sind "die besten" Strings?
 Wie speichert man Strings? Keller oder Halde?
@@ -133,7 +133,7 @@ Der beste String hängt vom Anwendungsfall ab. Für technische Anwendungen kein 
 	- bounded strings -> Stack
 	- unbounded strings -> Heap
 
-## 15.
+# 15. Sicherheit
 
 Was kann passieren? (Strings in C)
 
@@ -153,7 +153,7 @@ int main()
 }
 ```
 
-## 16.
+# 16. Sicherheit
 
 Was kann passieren?
 
@@ -167,9 +167,9 @@ const char * tmp = getId().c_str(); // hier das das Ergebnis von getId()
 									// Geht schief!
 ```
 
-## 17 weg
+(17 weg)
 
-## 18
+# 18. Sicherheit
 
 Warum wird die Angabe von aliased gefordert?
 
@@ -181,7 +181,7 @@ Warum wird die Angabe von aliased gefordert?
 
 Siehe [Ada Programming - aliased](https://en.wikibooks.org/wiki/Ada_Programming/Keywords/aliased)
 
-## 19.
+# 19. Sicherheit
 
 Was soll ein Herzschrittmacher tun, wenn new die Ausnahme `bad_alloc` (in C++) oder `storage_error` (in Ada) anstößt oder `malloc` (in C) den Wert 0 zurückliefert (Speicherplatz konnte nicht zugeteilt werden)?
 
@@ -193,7 +193,7 @@ Was soll ein Herzschrittmacher tun, wenn new die Ausnahme `bad_alloc` (in C++) o
 
 Generell keinen Heap in sicherheitskritischen Systemen (SKS).
 
-## 20.
+# 20. Sprachvergleich
 
 Was heißt in C
 
@@ -201,7 +201,7 @@ Was heißt in C
  - T const *p -> p ist Zeiger auf konstantes T
  - T *const p -> p ist konstanter Zeiger auf T
 
-## 21.
+# 21. Sicherheit
 
 Was tut die folgende C++-Funktion?
 
@@ -226,7 +226,12 @@ Das funktioniert so und läuft auch!
 
 Beim Umzug auf eine andere Architektur/Betriebssystem/Compiler hat das Programm nicht mehr funktioniert.
 
-Der generierte Assembler Code war die leere Menge.
+Der generierte Assembler Code war die leere Menge. Das ist aber auch so definiert:
+
+> If a program attempts to access the stored value of an object through an
+lvalue of other than one of the following types the behavior is undefined 48) :
+...
+– a char or unsigned char type.
 
 Siehe C++ ISO Standard von 98.
 
@@ -234,7 +239,7 @@ Siehe C++ ISO Standard von 98.
 
 > Schlüsselwort restricted entspricht not aliased in der Verantwortung des Programmierers
 
-## 22.
+# 22. Sprachvergleich
 
 Was passiert in Java mit den Ausdrücken `BigDecimal(0.8)` bzw. `BigDecimal("0.8")`
 
@@ -258,9 +263,9 @@ System.out.println(badSum);
 // 80000.00000000000444...
 ```
 
-## 23. nein
+(23. nein)
 
-## 24.
+# 24. Nebenläufigkeit
 
 Kurze Wiederholung: volatile, atomic?
 
@@ -286,22 +291,22 @@ ACHTUNG (vorsichtig Falle): i++ wird übersetzt zu
  - i = i + 1
  - i schreiben
 
-## 25. und 26. nicht
+(25. und 26. nicht)
 
-## 27.
+# 27.
 
 Anekdote: Kommentar hatte Funktionalität
 
-## 28., 29. und 30. weg 
+(28., 29. und 30. weg) 
 
-## 31. TO DO
+# 31. Ada
 
 Was sind die Unterschiede zwischen Funktionen, Prozeduren
 und Operatoren?
 
 ---
 
- - Operatoren sind Funktionen mit infix Schreibweise.
+ - Operatoren sind Funktionen mit Infix Schreibweise.
  - Funktionen besitzen einen Rückgabewert.
  - Prozeduren haben keinen Rückgabewert.
 
@@ -309,7 +314,7 @@ und Operatoren?
  Prefix = Operator vor den Operanden (Polish Notation) `+ X Y`
  Postfix = Operator nach den Operanden `x y +`
 
-## 32. TO DO
+# 32. Performanz
 
 Warum bzw. wann werden Unterprogrammparameter trotz des
 in- bzw. out- Gedankenmodells per Referenz übergeben?
@@ -318,7 +323,9 @@ in- bzw. out- Gedankenmodells per Referenz übergeben?
 
 Spart die Kopie -> Performanzgründe
 
-## 33.
+Alternative: copy in copy out: aber Performanz Probleme
+
+# 33. Ada
 
 Warum werden Schlüsselwörter in mehrfacher Bedeutung verwendet? (z.B. private in Ada, static in C/C++)?
 
@@ -330,11 +337,9 @@ Alternative:
  - Schlüsselwörter markieren `'IF' 'THEN' 'ELSE' 'BEGIN'`
  - Es geht einfach `IF IF===THEN THEN ELSE=BEGIN` (geht z.B. in Fortran, aber anderer Vergleichsoperator)
 
-Alternative: copy in copy out: aber Performanz Probleme
+(34. nicht)
 
-## 34. nicht
-
-## 35. TO DO
+# 35. Sprachvergleich
 
 Es seien Operatoren für Vektoren (v1, v2, ...) und Matrizen (M1, M2, ...) definiert. Was sind die Unterschiede bei der Auswertung von komplizierten Ausdrücken in Ada und in C++?
 
@@ -344,7 +349,7 @@ z.B. `( (M1+M2)*((v1+v2) - (v3*v4)*v5) )T * M3`
 
 TO DO
 
-## 36.
+# 36. Sprachvergleich
 
 Was passiert in Java 1.5/5.0 bei folgendem Code?
 
@@ -359,11 +364,11 @@ System.out.println(i1 == i2); // (2)
 
 ---
 
-In diesem Beispiel ist (1) `true` und (2) `false`.
+In diesem Beispiel ist (1) `true` und (2) `false`. `127` wird wiederverwertet.
 
-Muesste `.equals()` verwenden.
+Man muesste `.equals()` verwenden.
 
-## 37.
+# 37. Sprachvergleich
 
 Diskussion des Template-Konzepts in Java (ab Version 1.5/5.0)
 
@@ -371,14 +376,14 @@ Diskussion des Template-Konzepts in Java (ab Version 1.5/5.0)
 
 Umwandlung nach Object und zurueck (Casting)
 
- - Type Erasure (vergißt welche ), hat aber gewisse Nachteile (langsamer und keine Reflection)
- - funktioniert nicht fuer int, float ... *aber* es wird autoboxing/unboxing nach/von Integer, Float, ... gemacht
+ - Type Erasure (vergißt welche Klasse es ist), hat aber gewisse Nachteile (langsamer und keine Reflection)
+ - funktioniert nicht für int, float ... *aber* es wird autoboxing/unboxing nach/von Integer, Float, ... gemacht
 
 siehe [Stackoverflow](http://stackoverflow.com/questions/31693/what-are-the-differences-between-generics-in-c-sharp-and-java-and-templates-i)
 
-## 38. 39. 40. nicht
+(38. 39. 40. nicht)
 
-## 41 (kommt definitiv dran!)
+## 41. Polymorphie
 
 In Ada sind die Kurzschlussoperationen "or else" und
 "and then" formal keine Operatoren, und man kann sie des-
@@ -393,4 +398,4 @@ In C++ ist das z.B. möglich und wir dann **immer** ausgewertet.
 > Hilfestellung: Safari Books Online, More Effective C++: 35 New Ways to
 Improve Your Programs and Designs, by: Scott Meyers, Item 7
 
-## 42. nicht
+(42. nicht)
