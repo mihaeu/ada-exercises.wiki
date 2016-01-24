@@ -172,10 +172,27 @@ Warum wird die Angabe von aliased gefordert?
 
 ## 19.
 
-Neustart? War Verwendung der dyn. Speicherverwaltung überhaupt erlaubt? Gibt es einen Not-Modus?
+Was soll ein Herzschrittmacher tun, wenn new die Ausnahme `bad_alloc` (in C++) oder `storage_error` (in Ada) anstößt oder `malloc` (in C) den Wert 0 zurückliefert (Speicherplatz konnte nicht zugeteilt werden)?
 
+---
+
+ - Neustart?
+ - War Verwendung der dyn. Speicherverwaltung überhaupt erlaubt?
+ - Gibt es einen Not-Modus?
+
+Generell keinen Heap in sicherheitskritischen Systemen (SKS).
+
+## 20.
+
+Was heißt in C
+
+ - const T *p -> p ist Zeiger auf konstantes T
+ - T const *p -> p ist Zeiger auf konstantes T
+ - T *const p ->p ist konstanter Zeiger auf T
 
 ## 21.
+
+Was tut die folgende C++-Funktion?
 
 ```c
 // u64 geeignet als unsigned int mit 64 Bits definiert
@@ -207,6 +224,10 @@ Siehe C++ ISO Standard von 98.
 > Schlüsselwort restricted entspricht not aliased in der Verantwortung des Programmierers
 
 ## 22.
+
+Was passiert in Java mit den Ausdrücken `BigDecimal(0.8)` bzw. `BigDecimal("0.8")`
+
+---
 
 0.8 ist per default Double und führt daher zu Ungenauigkeiten.
 "0.8" funktioniert
@@ -247,14 +268,38 @@ Anekdote: Kommentar hatte Funktionalität
 
 ## 28., 29. und 30. weg 
 
-## 31. und 32. TO DO
+## 31. TO DO
+
+Was sind die Unterschiede zwischen Funktionen, Prozeduren
+und Operatoren?
+
+---
+
+ - Operatoren sind Funktionen mit infix Schreibweise.
+ - Funktionen besitzen einen Rückgabewert.
+ - Prozeduren haben keinen Rückgabewert.
+
+ Infix = Operator zwischen den Operanden `x + y`
+ Prefix = Operator vor den Operanden (Polish Notation) `+ X Y`
+ Postfix = Operator nach den Operanden `x y +`
+
+## 32. TO DO
+
+Warum bzw. wann werden Unterprogrammparameter trotz des
+in- bzw. out- Gedankenmodells per Referenz übergeben?
+
+---
+
+Spart die Kopie -> Performanzgründe
 
 ## 33.
 
 Warum werden Schlüsselwörter in mehrfacher Bedeutung verwendet? (z.B. private in Ada, static in C/C++)?
 
-A: 
+---
+
 Weniger Einschränkungen (mehr Raum) bei der Vergabe von zulässigen Identifiern (weniger reserved words).
+
 Alternative:
  - Schlüsselwörter markieren 'IF' 'THEN' 'ELSE' 'BEGIN'
  - Es geht einfach IF IF===THEN THEN ELSE=BEGIN (geht z.B. in Fortran, aber anderer Vergleichsoperator)
@@ -263,9 +308,31 @@ Alternative: copy in copy out: aber Performanz Probleme
 
 ## 34. nicht
 
+## 35. TO DO
+
+Es seien Operatoren für Vektoren (v1, v2, ...) und Matrizen (M1, M2, ...) definiert. Was sind die Unterschiede bei der Auswertung von komplizierten Ausdrücken in Ada und in C++?
+
+z.B. `( (M1+M2)*((v1+v2) - (v3*v4)*v5) )T * M3`
+
+---
+
+TO DO
+
 ## 36.
 
-Muesste `.equals()` verwende.
+Was passiert in Java 1.5/5.0 bei folgendem Code?
+Integer i1 = 127;
+Integer i2 = 127;
+System.out.println(i1 == i2); // (1)
+i1 = 128;
+i2 = 128;
+System.out.println(i1 == i2); // (2)
+
+---
+
+In diesem Beispiel ist (1) `true` und (2) `false`.
+
+Muesste `.equals()` verwenden.
 
 ## 37.
 
