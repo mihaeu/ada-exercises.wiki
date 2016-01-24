@@ -2,6 +2,10 @@
 
 ## 2.
 
+Was ist besser *ease of reading* oder *ease of writing*?
+
+---
+
 Ein Fehler aus dem Praktikum zu "Programmieren 1"
 
 ```c
@@ -34,12 +38,12 @@ for (i=1;1<anz;i++); // ; unnecessary and will not execute the block
 
 in Ada kann das nicht passieren:
 
-```
+```ada
 for i in 1..10 loop;
     Put(".");
 end loop;
 
-// --> compilation error
+-- => compilation error
 ```
 
 ## 4, 5, 6. nicht
@@ -136,12 +140,19 @@ Der beste String hängt vom Anwendungsfall ab. Für technische Anwendungen kein 
 Was kann passieren? (Strings in C)
 
 ```c
-char *s str = "string"; // Literal
-str[0] = 's';			// Zugriff undefined
+#include<stdio.h>
 
-char str[] = "...";		// das waere ok
-						// String ist im Objekt str abgespeichert
-str[0] = 's';			// erlaubt
+int main()
+{
+    char *str = "string"; // Literal
+    str[0] = 's';         // Zugriff undefined
+
+    char str2[] = "...";  // das waere ok
+                          // String ist im Objekt str abgespeichert
+    str2[0] = 's';        // erlaubt
+
+    return 0;
+}
 ```
 
 ## 16.
@@ -166,9 +177,11 @@ Warum wird die Angabe von aliased gefordert?
 
 ---
 
- - Nötig um mit Zeigern auf Kellerobjekte zeigen zu können. 
- - Erhöht Lesbarkeit („Achtung, zeiger“).
+ - Nötig um mit Zeigern auf Kellerobjekte/objects on the stack zeigen zu können. 
+ - Erhöht Lesbarkeit („Achtung, Zeiger“).
  - Erleichtert Compileroptimierung, er könnte die variable sonst weg-optimieren.
+
+Siehe [Ada Programming - aliased](https://en.wikibooks.org/wiki/Ada_Programming/Keywords/aliased)
 
 ## 19.
 
@@ -188,7 +201,7 @@ Was heißt in C
 
  - const T *p -> p ist Zeiger auf konstantes T
  - T const *p -> p ist Zeiger auf konstantes T
- - T *const p ->p ist konstanter Zeiger auf T
+ - T *const p -> p ist konstanter Zeiger auf T
 
 ## 21.
 
@@ -231,6 +244,21 @@ Was passiert in Java mit den Ausdrücken `BigDecimal(0.8)` bzw. `BigDecimal("0.8
 
 0.8 ist per default Double und führt daher zu Ungenauigkeiten.
 "0.8" funktioniert
+
+```java
+BigDecimal big = new BigDecimal("0.8");
+BigDecimal badBig = new BigDecimal(0.8);
+BigDecimal sum = new BigDecimal(0);
+BigDecimal badSum = new BigDecimal(0);
+for (int i = 0; i < 100000; i++) {
+    sum = sum.add(big);
+    badSum = badSum.add(badBig);
+}
+System.out.println(sum);
+// 80000.0
+System.out.println(badSum);
+// 80000.00000000000444...
+```
 
 ## 23. nein
 
@@ -350,11 +378,9 @@ Umwandlung nach Object und zurueck (Casting)
 
 siehe [Stackoverflow](http://stackoverflow.com/questions/31693/what-are-the-differences-between-generics-in-c-sharp-and-java-and-templates-i)
 
-## 38. und 39. nicht
+## 38. 39. 40. nicht
 
-## 40. nicht
-
-## 41 Kommt: Safari Buch Nr. 7 nachschauen
+## 41 (kommt definitiv dran!)
 
 In Ada sind die Kurzschlussoperationen "or else" und
 "and then" formal keine Operatoren, und man kann sie des-
@@ -365,5 +391,8 @@ halb auch nicht überladen. Warum?
 Das Problem hierbei ist, dass sich die Semantik beim überschreiben ändern könnte und es damit ggf. zum Verlust der Kurzschlusseigenschaft kommt.
 
 In C++ ist das z.B. möglich und wir dann **immer** ausgewertet. 
+
+> Hilfestellung: Safari Books Online, More Effective C++: 35 New Ways to
+Improve Your Programs and Designs, by: Scott Meyers, Item 7
 
 ## 42. nicht
