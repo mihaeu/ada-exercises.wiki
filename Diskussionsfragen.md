@@ -336,15 +336,31 @@ Muesste `.equals()` verwenden.
 
 ## 37.
 
-Umwandlung nach Object und zurueck
+Diskussion des Template-Konzepts in Java (ab Version 1.5/5.0)
 
-=> Type Erasure, hat aber gewisse Nachteile
-=> funktioniert nicht fuer int, float ... *aber* es wird autoboxing/unboxing nach/von Integer, Float, ... gemacht
+---
+
+Umwandlung nach Object und zurueck (Casting)
+
+ - Type Erasure (vergißt welche ), hat aber gewisse Nachteile (langsamer und keine Reflection)
+ - funktioniert nicht fuer int, float ... *aber* es wird autoboxing/unboxing nach/von Integer, Float, ... gemacht
+
+siehe [Stackoverflow](http://stackoverflow.com/questions/31693/what-are-the-differences-between-generics-in-c-sharp-and-java-and-templates-i)
 
 ## 38. und 39. nicht
 
 ## 40. nicht
 
 ## 41 Kommt: Safari Buch Nr. 7 nachschauen
+
+In Ada sind die Kurzschlussoperationen "or else" und
+"and then" formal keine Operatoren, und man kann sie des-
+halb auch nicht überladen. Warum?
+
+---
+
+Das Problem hierbei ist, dass sich die Semantik beim überschreiben ändern könnte und es damit ggf. zum Verlust der Kurzschlusseigenschaft kommt.
+
+In C++ ist das z.B. möglich und wir dann **immer** ausgewertet. 
 
 ## 42. nicht
