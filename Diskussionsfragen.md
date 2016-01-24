@@ -1,5 +1,3 @@
-# Diskussionen
-
 ## 2.
 
 Was ist besser *ease of reading* oder *ease of writing*?
