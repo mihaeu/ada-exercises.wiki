@@ -301,8 +301,8 @@ Warum werden Schlüsselwörter in mehrfacher Bedeutung verwendet? (z.B. private 
 Weniger Einschränkungen (mehr Raum) bei der Vergabe von zulässigen Identifiern (weniger reserved words).
 
 Alternative:
- - Schlüsselwörter markieren 'IF' 'THEN' 'ELSE' 'BEGIN'
- - Es geht einfach IF IF===THEN THEN ELSE=BEGIN (geht z.B. in Fortran, aber anderer Vergleichsoperator)
+ - Schlüsselwörter markieren `'IF' 'THEN' 'ELSE' 'BEGIN'`
+ - Es geht einfach `IF IF===THEN THEN ELSE=BEGIN` (geht z.B. in Fortran, aber anderer Vergleichsoperator)
 
 Alternative: copy in copy out: aber Performanz Probleme
 
@@ -321,12 +321,15 @@ TO DO
 ## 36.
 
 Was passiert in Java 1.5/5.0 bei folgendem Code?
+
+```java
 Integer i1 = 127;
 Integer i2 = 127;
 System.out.println(i1 == i2); // (1)
 i1 = 128;
 i2 = 128;
 System.out.println(i1 == i2); // (2)
+```
 
 ---
 
