@@ -399,3 +399,31 @@ In C++ ist das z.B. möglich und wir dann **immer** ausgewertet.
 Improve Your Programs and Designs, by: Scott Meyers, Item 7
 
 (42. nicht)
+
+## 45. Sprachvergleich
+
+Welche der folgenden Definitionen sind in C/C++ korrekt (gegebenenfalls ge-
+eignet miteinander kombiniert) und was bedeuten sie?
+
+```c
+typedef struct {double real,imag;} komplex; // (a)
+typedef struct komplex {double real,imag;} komplex; // (b)
+typedef struct komplex {double real,imag;} ; // (c)
+typedef struct komplex komplex; // (d)
+struct komplex {double real,imag;} ; // (e)
+struct komplex {double real,imag;} komplex; // (f)
+struct {double real,imag;} komplex; // (g)
+
+struct komplex; // (h)
+komplex u,v,w; // (i)
+struct komplex u,v,w; // (j)
+struct komplex {double real,imag;} u,v,w; // (k)
+struct {double real,imag;} u,v,w; // (l)
+komplex komplex; // (m)
+typedef struct komplex*
+pointer_to_komplex;
+```
+
+---
+
+Das geht alles, aber schön ist es so nicht.
