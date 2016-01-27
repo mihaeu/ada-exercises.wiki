@@ -269,6 +269,8 @@ System.out.println(badSum);
 
 Kurze Wiederholung: volatile, atomic?
 
+---
+
  - Volatile: gefährliche Variable (z.B. weil sie sich von außerhalb des Programms ändern kann), immer prüfen und da nicht optimieren
  - Atomic: lock-free thread-safe Variable
 
@@ -309,9 +311,9 @@ und Operatoren?
  - Funktionen besitzen einen Rückgabewert.
  - Prozeduren haben keinen Rückgabewert.
 
- Infix = Operator zwischen den Operanden `x + y`
- Prefix = Operator vor den Operanden (Polish Notation) `+ X Y`
- Postfix = Operator nach den Operanden `x y +`
+ - Infix = Operator zwischen den Operanden `x + y`
+ - Prefix = Operator vor den Operanden (Polish Notation) `+ X Y`
+ - Postfix = Operator nach den Operanden `x y +`
 
 # 32. Performanz
 
