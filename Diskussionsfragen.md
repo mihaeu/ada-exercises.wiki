@@ -18,7 +18,7 @@ for (i=1; i <= (AnzAusstattung+1); i++)  // Grenzen falsch
 Kann in Ada vermieden werden:
 
 ```ada
-Ausstattung: array(1..AnzAusstattung) := (1 => 1, other => 2);
+Ausstattung: array(1..AnzAusstattung) of Integer:= (1 => 1, others => 2);
 ```
 
 # 3. Lesbarkeit
